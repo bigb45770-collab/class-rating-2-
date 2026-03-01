@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Admin Panel - Ratings</h1>
+<div id="results"></div>
+
+<script>
+async function loadRatings() {
+    const res = await fetch("/ratings");
+    const data = await res.json();
+
+    const container = document.getElementById("results");
+    container.innerHTML = "";
+
+    if (data.length === 0) {
+        container.innerHTML = "<p>No ratings yet.</p>";
+        return;
+    }
+
+    data.forEach(r => {
+        container.innerHTML += `
+            <div class="card">
+                <h3>${r.name}</h3>
+                <p><strong>School:</strong> ${r.school}</p>
+                <p><strong>Class:</strong> ${r.class}</p>
+                <p><strong>Rating:</strong> ${r.rating} ⭐</p>
+                <p><strong>Comment:</strong> ${r.comment}</p>
+                <p><small>${r.date}</small></p>
+            </div>
+        `;
+    });
+}
+
+loadRatings();
+</script>
+
+</body>
+</html>
